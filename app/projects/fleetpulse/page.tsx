@@ -2,10 +2,10 @@ import Navbar from "../../../components/Navbar"
 
 export const metadata = {
   title: 'FleetPulse — Sankar Kalyanakumar',
-  description: 'Fleet operations platform that keeps a fleet off the side of the road — built with Java 21, Spring Boot 3.2, Flyway, and a live Chart.js ops dashboard.',
+  description: 'Tracks vehicles, drivers and maintenance in one place and raises an alert when a job is overdue, before the truck is on the road. Java and Spring Boot, with a web dashboard.',
   openGraph: {
     title: 'FleetPulse',
-    description: 'Fleet operations platform that keeps a fleet off the side of the road — built with Java 21, Spring Boot 3.2, Flyway, and a live Chart.js ops dashboard.',
+    description: 'Tracks vehicles, drivers and maintenance in one place and raises an alert when a job is overdue, before the truck is on the road. Java and Spring Boot, with a web dashboard.',
     url: 'https://sankartk.dev/projects/fleetpulse',
   },
 }
@@ -75,7 +75,7 @@ export default function FleetPulse() {
                   "Overdue maintenance caught before the truck leaves the yard",
                   "One source of truth instead of three disconnected files",
                   "Alerts fire once — no repeated noise for known issues",
-                  "Full service history with cost tracking and audit trail",
+                  "Full service history with cost tracking",
                   "Dashboard KPIs refresh live; resolve alerts without reloading",
                 ].map(item => (
                   <li key={item} className="flex items-start gap-2">
@@ -86,7 +86,7 @@ export default function FleetPulse() {
               </ul>
             </div>
             <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-5">
-              <h4 className="font-bold text-emerald-800 text-xs uppercase tracking-wide mb-3">Java design highlights</h4>
+              <h4 className="font-bold text-emerald-800 text-xs uppercase tracking-wide mb-3">For engineers: Java design choices</h4>
               <ul className="flex flex-col gap-2 text-sm text-emerald-900">
                 {[
                   "Java 21 records as immutable DTOs",

@@ -24,8 +24,9 @@ export default function AlphaEngine() {
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">alpha-engine</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">Everyone has a strategy that &ldquo;would have worked.&rdquo; Almost nobody can prove it.</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
-                A backtesting framework that tries its best to prove your strategy <em>doesn&apos;t</em> work before the market does it for you —
-                with real transaction costs, walk-forward validation, and a paper-trading loop against live prices.
+                A tester for trading strategies. It replays a strategy over past prices and tries hard to prove it <em>doesn&apos;t</em> work,
+                before real money is at risk. It charges realistic trading costs, judges the strategy only on periods it hasn&apos;t seen,
+                and can send the same trades to a practice (paper) account.
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1">
                 {["Python","pandas","numpy","Almgren impact model","Alpaca API","Streamlit","pytest"].map(t => (
@@ -72,9 +73,9 @@ export default function AlphaEngine() {
             <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-5">
               <h4 className="font-bold text-emerald-800 text-xs uppercase tracking-wide mb-3">How this engine stops them</h4>
               <ul className="flex flex-col gap-2 text-sm text-emerald-900">
-                <li>• Weights are shifted one day before touching returns — the code structurally can&apos;t earn tomorrow&apos;s return on today&apos;s signal</li>
-                <li>• Every rebalance pays spread + square-root market impact</li>
-                <li>• Walk-forward trains on 504 days, tests on 63, steps forward. Overfit strategies get exposed.</li>
+                <li>• Today&apos;s decision is delayed by a day before it is scored, so the code can&apos;t cheat by using tomorrow&apos;s prices</li>
+                <li>• Every trade pays a realistic cost: the gap between buy and sell prices, plus extra when the order is large</li>
+                <li>• Walk-forward testing: tune on about two years, test on the next three months, then slide forward and repeat. A strategy that only worked on the data it was tuned on gets exposed.</li>
               </ul>
             </div>
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
@@ -97,17 +98,18 @@ export default function AlphaEngine() {
             <p className="text-emerald-400 font-mono text-xs font-bold mb-2">momentum</p>
             <p className="text-slate-300 text-sm font-semibold mb-2">Winners keep winning — for a while.</p>
             <p className="text-slate-400 text-xs leading-relaxed">
-              12-1 month cross-sectional momentum: rank stocks by the last year&apos;s return, skip the most recent month,
-              scale by inverse volatility, only long names above their 200-day average. Long the top 20%, short the bottom 20%,
-              capped at 10% per name.
+              Rank stocks by how much they rose over the past year, ignoring the most recent month. Buy the top 20% and bet
+              against the bottom 20%, hold less of the bumpy ones, only buy names trading above their 200-day average, and never
+              put more than 10% in one stock.
             </p>
           </div>
           <div className="rounded-xl bg-slate-950 p-5 border border-slate-800">
             <p className="text-emerald-400 font-mono text-xs font-bold mb-2">mean reversion</p>
             <p className="text-slate-300 text-sm font-semibold mb-2">Stretched prices snap back.</p>
             <p className="text-slate-400 text-xs leading-relaxed">
-              Z-score of the 20-day price against the 60-day mean. Enter past ±2 standard deviations, but only if RSI confirms —
-              so you&apos;re not catching falling knives. Exit when the z-score crosses zero.
+              Measure how far the recent price has stretched away from its 60-day average. Trade only when it is unusually far
+              (about two standard deviations) and a momentum gauge (RSI) agrees, so you aren&apos;t catching a falling knife.
+              Exit when the price is back to normal.
             </p>
           </div>
         </div>
@@ -118,7 +120,7 @@ export default function AlphaEngine() {
         <p className="text-xs font-mono text-gray-400 mb-1">// the report card</p>
         <h2 className="text-xl font-bold text-gray-900 mb-4">Thirteen metrics, because Sharpe alone isn&apos;t enough</h2>
         <p className="text-gray-600 text-sm leading-relaxed max-w-2xl mb-6">
-          Sharpe, Sortino, Calmar, max drawdown, win rate, profit factor, skew, kurtosis, 95% VaR and CVaR —
+          Return, volatility, Sharpe (return per unit of risk), max drawdown (the biggest fall from a peak), win rate, tail-loss measures and more —
           plus daily turnover and total cost drag, because those last two tell you whether the strategy survives
           contact with a broker. The Streamlit dashboard shows the NAV curve, drawdown chart, rolling Sharpe,
           and a weight heatmap of what the strategy actually held.

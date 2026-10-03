@@ -45,19 +45,19 @@ export default function CashCastPage() {
         <div className="grid md:grid-cols-2 gap-8">
           <div>
             <p className="text-slate-300 text-sm leading-relaxed mb-4">
-              The US has 72,000 bank branches and 500,000 ATMs. Each one needs cash restocked regularly — and each one over-orders. The Fed estimates $4.2 billion in idle vault cash industry-wide. With interest rates elevated through 2025-2026, that cash has a real opportunity cost: money sitting in a vault at 5.5% annual rate is expensive to hold.
+              Every branch and ATM needs cash restocked regularly, and most over-order to be safe. One widely quoted estimate puts idle vault cash at $4.2 billion a year across the industry (I have not verified it). That cash earns nothing while it sits there, which has a real cost when interest rates are high.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
               The reason banks over-order is simple: there&apos;s no system to predict demand accurately at the branch level. Cash demand isn&apos;t random — it spikes on paydays, falls on cold rainy days, surges before holidays, and follows a clear weekly pattern. All of that is in the transaction history. CashCast reads it.
             </p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0f1117] p-5">
-            <p className="text-[10px] font-mono text-slate-500 mb-4 uppercase tracking-widest">problem → numbers</p>
+            <p className="text-[10px] font-mono text-slate-500 mb-4 uppercase tracking-widest">problem → numbers (quoted from the project README, not independently checked)</p>
             <div className="flex flex-col gap-4">
               {[
                 { label: "Idle vault cash (US industry)", value: "$4.2B/yr", color: "#f87171" },
                 { label: "Average branch over-order buffer", value: "15–20%", color: "#fbbf24" },
-                { label: "Fed funds rate (2025–2026)", value: "≥5.5%", color: "#c084fc" },
+                { label: "Interest earned by vault cash", value: "0%", color: "#c084fc" },
                 { label: "CashCast target reduction", value: "15%", color: "#4ade80" },
               ].map(({ label, value, color }) => (
                 <div key={label} className="flex items-center justify-between border-b border-slate-800 pb-3 last:border-0 last:pb-0">
@@ -76,27 +76,27 @@ export default function CashCastPage() {
         <div className="grid md:grid-cols-2 gap-8">
           <div className="flex flex-col gap-6">
             <div>
-              <p className="text-sm font-bold text-cyan-400 mb-1">1. Feature engineering</p>
+              <p className="text-sm font-bold text-cyan-400 mb-1">1. Turn each date into useful clues</p>
               <p className="text-slate-400 text-sm leading-relaxed">
-                17 features extracted from date + rolling history: cyclic sine/cosine encoding for day-of-week, day-of-month, and month (so Monday-to-Sunday wraps correctly for the model). Lag features at 7 and 14 days. Rolling mean and volatility over 7 and 30 days. Binary flags for Fridays, paydays (1st and 15th), and pre-payday days.
+                From the date and recent history, the model gets 17 clues: day of week, day of month, whether it is a Friday, a payday (the 1st and 15th) or the day before one, withdrawals a week and two weeks earlier, and recent averages. Days are encoded in a circle so that Sunday sits next to Monday instead of at the far end.
               </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-cyan-400 mb-1">2. Per-branch Ridge regression</p>
+              <p className="text-sm font-bold text-cyan-400 mb-1">2. One simple model per branch</p>
               <p className="text-slate-400 text-sm leading-relaxed">
-                Each branch gets its own model trained on 730 days of history (80/20 train/test split). Ridge regression handles the multicollinearity between lag features well and is fast to train — each branch model fits in under 200ms. MAPE is evaluated on the holdout set and surfaced in the dashboard confidence score.
+                Each branch gets its own model, trained on 730 days of history (the oldest 80%) and checked against the newest 20%. I used a simple, fast model type (ridge regression) that copes well when clues overlap. Its average error on that held-back 20% feeds the confidence score on the dashboard.
               </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-cyan-400 mb-1">3. Isolation Forest anomaly detection</p>
+              <p className="text-sm font-bold text-cyan-400 mb-1">3. Spot unusual days</p>
               <p className="text-slate-400 text-sm leading-relaxed">
-                After training, the model predicts on the full historical set and passes residuals (actual minus predicted) to Isolation Forest. Days where the model&apos;s prediction was far off — unusual spikes or drops — get flagged. These appear as anomaly markers on the dashboard and in the order recommendation table.
+                After training, the model predicts the whole history and looks at its misses: days when reality was far from the prediction. Those unusual spikes or drops are flagged as markers on the dashboard and in the order table.
               </p>
             </div>
             <div>
               <p className="text-sm font-bold text-cyan-400 mb-1">4. Forecast + order recommendation</p>
               <p className="text-slate-400 text-sm leading-relaxed">
-                14-day rolling forecast with confidence bands (±10-22% based on branch volatility). Recommended order = upper bound × 1.10, rounded to nearest $1,000. This replaces the flat 20% manual buffer with a data-driven one that changes every day.
+                A 14-day forecast with a range around it, wider for branches with bumpier demand. The recommended order is the top of that range plus 10%, rounded to the nearest $1,000. This replaces the flat 20% buffer with one that changes every day.
               </p>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function CashCastPage() {
             </svg>
 
             <div className="rounded-lg border border-slate-700 bg-[#0f1117] p-4">
-              <p className="text-[10px] font-mono text-slate-500 mb-3 uppercase tracking-widest">forecast accuracy — BRK-001 (14d holdout)</p>
+              <p className="text-[10px] font-mono text-slate-500 mb-3 uppercase tracking-widest">example screen: BRK-001, generated data</p>
               <div className="grid grid-cols-2 gap-3 mb-3">
                 {[
                   { label: "MAPE", value: "8.4%", color: "#4ade80" },
@@ -187,7 +187,7 @@ export default function CashCastPage() {
             "Click any branch card to pull up 90 days of history overlaid with the 14-day forecast and shaded confidence band — one chart, no pivot tables",
             "Weekly demand pattern bar chart shows which days are heavy (Friday, paydays) vs light (Sunday) — so order schedules can be timed better",
             "Order recommendation table gives a specific dollar amount per day for the next 7 days, with confidence percentage, instead of 'last week +20%'",
-            "AI-generated demand narrative summarises the outlook in plain English: above baseline, below baseline, peak day, idle cash risk",
+            "A plain-English summary of the outlook (above or below normal, peak day, idle cash risk), written by simple rules in the code rather than an AI model",
             "Anomaly flags appear on both the chart (X markers) and a dedicated panel — unusual demand days are visible before they cause a gap",
           ].map(item => (
             <li key={item} className="flex items-start gap-2 text-sm text-slate-400">
@@ -200,7 +200,7 @@ export default function CashCastPage() {
 
       {/* DASHBOARD SECTION */}
       <section className="max-w-screen-xl mx-auto px-6 pb-10 border-t border-slate-800 pt-10">
-        <p className="text-xs font-mono text-slate-500 mb-2 uppercase tracking-widest">// ops dashboard</p>
+        <p className="text-xs font-mono text-slate-500 mb-2 uppercase tracking-widest">// ops dashboard (sample numbers on generated data)</p>
         <h2 className="text-xl font-bold text-white mb-1">Branch Intelligence Dashboard</h2>
         <p className="text-slate-400 text-sm mb-6">Plotly.js + FastAPI &mdash; branch health cards, 14-day forecast with confidence bands, per-branch order recommendations, anomaly flags, AI narrative</p>
 

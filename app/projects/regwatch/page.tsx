@@ -2,7 +2,7 @@ import Navbar from "../../../components/Navbar"
 
 export const metadata = {
   title: 'regwatch — Sankar Kalyanakumar',
-  description: 'The compliance gate between an AI trading signal and the broker — five hard rules, an immutable audit trail, and an LLM that reads new SEC filings.',
+  description: 'A checkpoint between an AI trading idea and the broker: five rules, a saved log of every check, and an AI model that reads new SEC filings and suggests rules for a person to review.',
   openGraph: {
     title: 'regwatch',
     description: 'An AI wrote a trading signal. Who checks it before money moves?',
@@ -24,8 +24,8 @@ export default function Regwatch() {
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">regwatch</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">An AI wrote a trading signal. Who checks it before money moves?</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
-                A compliance gate that sits between a strategy and the broker. Every proposed trade is checked against
-                a rule engine before it can execute — and every check, pass or fail, lands in an audit trail that can&apos;t be edited later.
+                A checkpoint between a trading idea and the broker. Every proposed trade is checked against a set of
+                rules before it can go ahead, and every check, pass or fail, is saved to an audit log.
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1">
                 {["Python","Ollama","SEC EDGAR","SQLite","Streamlit","pytest"].map(t => (
@@ -96,7 +96,7 @@ export default function Regwatch() {
             { name: "Position limit", sev: "hard block", d: "A trade that would put more than 10% of the book in one name doesn't execute." },
             { name: "Restricted list", sev: "hard block", d: "Securities the firm can't touch — insider windows, underwriting, watchlists." },
             { name: "Wash trade", sev: "hard block", d: "Buy and sell of the same name within five minutes. A classic manipulation pattern." },
-            { name: "Concentration", sev: "soft flag", d: "Portfolio-level Herfindahl index or top-5 weight drifting too high. Review, don't block." },
+            { name: "Concentration", sev: "soft flag", d: "Too much of the portfolio ending up in just a few names. Flag it for review; don't block it." },
             { name: "AI governance", sev: "hard block", d: "LLM-generated trades need human approval, minimum model confidence, and a written rationale." },
           ].map(({ name, sev, d }) => (
             <div key={name} className="rounded-xl border border-gray-200 p-5">
@@ -121,7 +121,7 @@ export default function Regwatch() {
         <p className="text-xs font-mono text-gray-400 mb-1">// the trail</p>
         <h2 className="text-xl font-bold text-gray-900 mb-4">Six months later, &ldquo;why did this trade go through?&rdquo; is a query, not an archaeology project</h2>
         <p className="text-gray-600 text-sm leading-relaxed max-w-2xl mb-6">
-          Every check writes an append-only row: what was proposed, which rules ran, what they found, when. Indexed by
+          Every check writes a new row (the code never edits or deletes one, though the database itself doesn&apos;t enforce that yet): what was proposed, which rules ran, what they found, when. Indexed by
           decision ID. The Streamlit dashboard browses it — checks by day, violations by rule, the full trail.
         </p>
         <div className="flex gap-5">

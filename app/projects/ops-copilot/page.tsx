@@ -25,8 +25,9 @@ export default function OpsCopilot() {
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">Ops Copilot</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">What if your runbooks could answer the phone at 2am?</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
-                RAG over Markdown runbooks + an approval-gated AWS remediation pipeline.
-                Answers cite their source. Nothing touches production without a human in the loop.
+                Ask a question and it finds the matching section of your own runbooks and answers from that text only.
+                A second part, on AWS, can roll back a bad deployment, but only after a person approves it.
+                A demo with three sample runbooks, not a production system.
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1">
                 {["Python","FAISS","sentence-transformers","Streamlit","Ollama","Bedrock","Lambda","Step Functions","SNS","ECS","SAM"].map(t => (
@@ -98,9 +99,9 @@ export default function OpsCopilot() {
                 {[
                   "Teams with Markdown or Confluence runbooks",
                   "ECS services that break under load",
-                  "Regulated envs needing approval chains",
+                  "Teams that need sign-off before changes",
                   "On-call rotations with painful handoffs",
-                  "Orgs avoiding $$$$ commercial AIOps",
+                  "Teams that do not want an expensive commercial tool",
                 ].map(item => (
                   <li key={item} className="flex items-start gap-2">
                     <span className="text-emerald-500 mt-0.5 flex-shrink-0">→</span>
@@ -118,7 +119,7 @@ export default function OpsCopilot() {
         <div className="flex items-start gap-4 mb-6">
           <div className="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded font-mono mt-0.5 flex-shrink-0">01</div>
           <div>
-            <h2 className="text-xl font-bold text-gray-900">Local RAG pipeline</h2>
+            <h2 className="text-xl font-bold text-gray-900">Part 1: answers from your own runbooks</h2>
             <p className="text-gray-500 text-sm">Offline runbook indexing and retrieval. No external API calls required when running with Ollama.</p>
           </div>
         </div>

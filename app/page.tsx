@@ -1,107 +1,115 @@
 import Navbar from "../components/Navbar"
 
-const projects = [
+const projects: { n: string; name: string; href: string; github: string; domain: string; spine: string; accent: string; hook: string; story: string; facts: string[][]; preview: (string | number)[][] | null; previewLabel: string | null }[] = [
   {
     n: "01",
+    name: "dlq-triage",
+    href: "/projects/dlq-triage",
+    github: "https://github.com/Sankartk/dlq-triage",
+    domain: "Message queues · Go + GraphQL",
+    spine: "bg-teal-600",
+    accent: "text-teal-700",
+    hook: "A queue holds hundreds of failed messages. Are they one problem or twelve?",
+    story: "Failed messages pile up in a holding queue and they all look alike. This groups them by cause (in my test run, 24 messages turned out to be 3 problems), then lets a person send one group back: practice run first, slow and stoppable, with a log of who did what. The AI explanation is optional and only sees the error text, never customer data.",
+    facts: [["test run", "24 → 3 groups"], ["retry", "practice run first"], ["AI", "optional, off by default"]],
+    preview: null,
+    previewLabel: null,
+  },
+  {
+    n: "02",
     name: "FinFlow",
     href: "/projects/finflow",
     github: "https://github.com/Sankartk/finflow",
     domain: "Financial reconciliation · Python",
     spine: "bg-violet-500",
     accent: "text-violet-700",
-    hook: "Every reconciliation break has a reason. This finds it automatically.",
-    story: "Kafka streams transactions in, five passes match them — exact, timing, fuzzy reference, amount, then a local LLM for the stubborn ones. pgvector remembers past anomalies so the same surprise never happens twice. 94% of breaks resolve without a human.",
-    facts: [["auto-matched", "94.2%"], ["LLM cost", "$0"], ["passes", "5"]],
-    preview: [
-      ["Exact match", "1,243", 66, "#8b5cf6"],
-      ["Timing tolerance", "389", 57, "#a78bfa"],
-      ["Fuzzy reference", "168", 42, "#c4b5fd"],
-      ["Amount threshold", "71", 22, "#ddd6fe"],
-      ["AI resolution", "13", 8, "#7c3aed"],
-    ],
-    previewLabel: "match breakdown, latest run",
-  },
-  {
-    n: "02",
-    name: "regwatch",
-    href: "/projects/regwatch",
-    github: "https://github.com/Sankartk/regwatch",
-    domain: "AI compliance · Python + LLM",
-    spine: "bg-amber-500",
-    accent: "text-amber-700",
-    hook: "An AI wrote a trading signal. Who checks it before money moves?",
-    story: "A gate between strategy and broker. Five rules — position limits, restricted lists, wash trades, concentration, and EU AI Act human-oversight — check every proposed trade. It also reads new SEC filings and drafts candidate rules for human review. Every check lands in an audit trail that can't be edited.",
-    facts: [["rules", "5"], ["EU AI Act", "Art. 14"], ["audit", "immutable"]],
+    hook: "The bank says a $4,217.50 payment arrived on Aug 29. Your books say Sep 1. Mistake, or just timing?",
+    story: "FinFlow compares two lists of payments and tries to explain every mismatch. It tries simple checks first: same amount, dates within 3 days, a reference typed slightly differently, an amount off by under 1%. Only what's left goes to an AI model that runs on my own computer. It also remembers past odd patterns. Runs on generated test transactions, not real bank data.",
+    facts: [["checks", "5, in order"], ["AI cost", "$0 (runs locally)"], ["data", "generated test data"]],
     preview: null,
     previewLabel: null,
   },
   {
     n: "03",
-    name: "alpha-engine",
-    href: "/projects/alpha-engine",
-    github: "https://github.com/Sankartk/alpha-engine",
-    domain: "Quant trading · Python",
-    spine: "bg-emerald-500",
-    accent: "text-emerald-700",
-    hook: "Everyone has a strategy that “would have worked.” This tries to prove you wrong first.",
-    story: "Signals are shifted a day before touching returns, so lookahead is structurally impossible. Every rebalance pays spread and market impact. Walk-forward validation exposes overfit strategies. Then the same weights go to Alpaca's paper API for real fills — the gap between backtest and paper is itself a measurement.",
-    facts: [["strategies", "2"], ["metrics", "13"], ["lookahead", "impossible"]],
+    name: "regwatch",
+    href: "/projects/regwatch",
+    github: "https://github.com/Sankartk/regwatch",
+    domain: "AI compliance · Python",
+    spine: "bg-amber-500",
+    accent: "text-amber-700",
+    hook: "An AI suggests a trade. Who checks it before any money moves?",
+    story: "A checkpoint between a trading idea and the broker. It applies five rules, for example \u201cnever put more than 10% in one stock\u201d and \u201ca trade made by AI needs a human\u2019s OK and a written reason\u201d. Every check is saved so you can answer \u201cwhy did this go through?\u201d months later. It can also read new SEC filings and suggest rules for a person to approve.",
+    facts: [["rules", "5"], ["tests", "33"], ["AI-made trades", "need a human OK"]],
     preview: null,
     previewLabel: null,
   },
   {
     n: "04",
-    name: "market-microstructure",
-    href: "/projects/market-microstructure",
-    github: "https://github.com/Sankartk/market-microstructure",
-    domain: "Order book engine · C++20",
-    spine: "bg-rose-500",
-    accent: "text-rose-700",
-    hook: "What happens inside an exchange between “buy” and “filled”?",
-    story: "A limit order book that reads NASDAQ's real wire format and watches for manipulation in the same process — spoofing, layering, momentum ignition, quote stuffing. My first benchmark claimed 45ns per order; the real measured number was 673ns. Fixing the measurement taught me more than the code.",
-    facts: [["add", "673ns"], ["cancel", "29ns"], ["detectors", "4"]],
+    name: "alpha-engine",
+    href: "/projects/alpha-engine",
+    github: "https://github.com/Sankartk/alpha-engine",
+    domain: "Trading strategy testing · Python",
+    spine: "bg-emerald-500",
+    accent: "text-emerald-700",
+    hook: "Everyone has a trading strategy that \u201cwould have worked.\u201d This tries to prove it wouldn\u2019t.",
+    story: "A tester for trading strategies that blocks the usual ways to cheat by accident: it never uses tomorrow\u2019s prices to make today\u2019s decision, it charges trading costs on every trade, and it tests on time periods the strategy hasn\u2019t seen. Comes with two simple strategies, and can send the same trades to a practice (paper) broker account to compare.",
+    facts: [["strategies", "2"], ["tests", "34"], ["measures", "13"]],
     preview: null,
     previewLabel: null,
   },
   {
     n: "05",
-    name: "CashCast",
-    href: "/projects/cashcast",
-    github: "https://github.com/Sankartk/cashcast",
-    domain: "Cash forecasting · Python + ML",
-    spine: "bg-cyan-500",
-    accent: "text-cyan-700",
-    hook: "Every branch pads its vault order 15–20% as a buffer. This turns the buffer into a number.",
-    story: "Ridge regression per branch over 730 days, Isolation Forest to flag demand anomalies, a 14-day horizon with confidence bands. The guess becomes an order recommendation with a reason behind it.",
-    facts: [["avg MAPE", "9.1%"], ["tests", "14/14"], ["horizon", "14d"]],
+    name: "market-microstructure",
+    href: "/projects/market-microstructure",
+    github: "https://github.com/Sankartk/market-microstructure",
+    domain: "Order book engine · C++",
+    spine: "bg-rose-500",
+    accent: "text-rose-700",
+    hook: "What happens inside a stock exchange between \u201cbuy\u201d and \u201cfilled\u201d?",
+    story: "A program that rebuilds an exchange\u2019s list of buy and sell orders from NASDAQ\u2019s real data format, and flags four kinds of cheating, such as placing a huge fake order and cancelling it half a second later. My first speed test said 45 nanoseconds per order; the honest measurement was 673. Fixing that taught me more than the code did.",
+    facts: [["add an order", "673 ns"], ["cancel", "29 ns"], ["cheating checks", "4"]],
     preview: null,
     previewLabel: null,
   },
   {
     n: "06",
-    name: "Ops Copilot",
-    href: "/projects/ops-copilot",
-    github: "https://github.com/Sankartk/ops-copilot-bedrock",
-    domain: "Incident response · AWS",
-    spine: "bg-blue-500",
-    accent: "text-blue-700",
-    hook: "2am. Service is down. The fix is buried in a 40-page runbook.",
-    story: "RAG over your own runbooks — answers cite the exact file and line, and the LLM only quotes what it found. Remediation pauses at an SNS approval gate; nothing touches production until a human says so.",
-    facts: [["vector db", "FAISS"], ["gate", "SNS"], ["workflow", "StepFn"]],
+    name: "CashCast",
+    href: "/projects/cashcast",
+    github: "https://github.com/Sankartk/cashcast",
+    domain: "Cash forecasting · Python",
+    spine: "bg-cyan-500",
+    accent: "text-cyan-700",
+    hook: "A branch manager orders next week\u2019s cash from gut feeling, plus 20% \u201cjust in case.\u201d",
+    story: "Predicts how much cash each bank branch will need over the next 14 days from its past withdrawals (paydays, Fridays and so on), and recommends an order amount instead of a flat buffer. It also flags unusual days. Built and tested on generated data for 6 branches, so its accuracy numbers describe the model on that data, not a real bank.",
+    facts: [["forecast", "14 days"], ["tests", "14"], ["data", "generated, 6 branches"]],
     preview: null,
     previewLabel: null,
   },
   {
     n: "07",
+    name: "Ops Copilot",
+    href: "/projects/ops-copilot",
+    github: "https://github.com/Sankartk/ops-copilot-bedrock",
+    domain: "Incident response · Python + AWS",
+    spine: "bg-blue-500",
+    accent: "text-blue-700",
+    hook: "2am. A service is down. The fix is somewhere in a 40-page runbook.",
+    story: "Ask a question in plain English and it finds the matching part of your own runbooks, answers using only that text, and names the file it came from. A separate AWS workflow can roll back a bad deployment, but only after a person approves it through an emailed link. A demo with 3 sample runbooks; it uses a local AI model by default, with AWS Bedrock as an option.",
+    facts: [["sample runbooks", "3"], ["rollback", "needs a person\u2019s OK"], ["AI", "local by default"]],
+    preview: null,
+    previewLabel: null,
+  },
+  {
+    n: "08",
     name: "FleetPulse",
     href: "/projects/fleetpulse",
     github: "https://github.com/Sankartk/fleetpulse",
-    domain: "Fleet ops · Java",
+    domain: "Fleet maintenance · Java",
     spine: "bg-orange-500",
     accent: "text-orange-700",
-    hook: "A truck breaks down. The service was six weeks overdue. The spreadsheet was the last to know.",
-    story: "An hourly scheduler catches overdue maintenance before anyone checks. Alerts are idempotent — the same event fires once, not on every poll. 25+ endpoints, role-based access, 16/16 integration tests.",
-    facts: [["endpoints", "25+"], ["tests", "16/16"], ["stack", "Java 21"]],
+    hook: "A truck breaks down. Its service was six weeks overdue. The spreadsheet was the last to know.",
+    story: "Keeps track of vehicles, drivers and maintenance jobs. Every hour it looks for overdue jobs and raises one alert per vehicle, not a fresh duplicate every hour. Has a web dashboard and a documented API.",
+    facts: [["API endpoints", "26"], ["tests", "16"], ["overdue check", "hourly"]],
     preview: null,
     previewLabel: null,
   },
@@ -136,11 +144,11 @@ export default function Home() {
                 I build systems where bad data can&apos;t hide.
               </p>
               <p className="text-stone-500 text-[15px] leading-relaxed max-w-xl">
-                Six years of data pipelines and backend systems in finance — reconciliation engines,
-                forecasting services, the kind of infrastructure nobody notices until it breaks.
-                The through-line: I don&apos;t trust my own input. Validate at the boundary,
-                fail loud, and never let automation do something irreversible without a gate.
-                Below is the work — every project runs, has tests, and has a write-up.
+                For six years I&apos;ve built the behind-the-scenes systems of finance: programs that move data
+                between systems and check that it matches. The kind of thing nobody notices until it breaks.
+                My habits are simple. Check data the moment it arrives. Make problems loud, not quiet.
+                And put a person in the loop before anything that can&apos;t be undone.
+                Below are my projects. Each has its code on GitHub and a short write-up.
               </p>
               <div className="flex gap-5 mt-6 text-sm">
                 <a href="mailto:karthicks399@gmail.com" className="font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900 transition-all">karthicks399@gmail.com</a>
@@ -155,20 +163,20 @@ export default function Home() {
       {/* PRINCIPLES */}
       <section className="border-b border-stone-200 bg-[#f4f3ef]">
         <div className="max-w-4xl mx-auto px-6 py-12">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">Three rules I keep coming back to</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">Three habits I keep coming back to</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                title: "Validate at the boundary",
-                body: "I learned this one the hard way: once bad data gets three steps downstream, nobody trusts anything the pipeline produces. So I check at the door — log what failed, say why, stop the line.",
+                title: "Check data at the door",
+                body: "Once bad data gets a few steps into a system, nobody trusts anything it produces. So I check at the entrance: note what failed, say why, and stop there.",
               },
               {
-                title: "Pause before irreversible",
-                body: "Automation is most dangerous right before it does something permanent. Every automated action I build gets a gate first — approval, confirmation, timeout — and only then the action.",
+                title: "Ask a person before anything permanent",
+                body: "Automation is most dangerous right before it does something you can't undo. So I add a pause first, such as an approval or a practice run, and only then the real action.",
               },
               {
-                title: "Fail loud, not silent",
-                body: "The worst pipeline I ever inherited marked broken rows as “processed” and moved on. Weeks of quiet corruption. If something's wrong, my code screams. I'd rather get paged than get surprised.",
+                title: "Fail loudly, not quietly",
+                body: "The worst system I inherited marked broken rows as \u201cprocessed\u201d and moved on. Weeks of quiet damage. I would rather be paged than surprised.",
               },
             ].map(({ title, body }) => (
               <div key={title}>
@@ -251,10 +259,10 @@ export default function Home() {
           <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">What I work with</h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { domain: "Data", items: "Kafka, PostgreSQL, pgvector, Redshift, DynamoDB, Airflow, Glue" },
-              { domain: "Backend", items: "Java 21, Spring Boot, FastAPI, GraphQL, Docker" },
-              { domain: "Cloud & AI", items: "AWS (Bedrock, Step Functions, Lambda), Terraform, Ollama, FAISS" },
-              { domain: "Quant & systems", items: "C++20, order books, ITCH 5.0, backtesting, walk-forward" },
+              { domain: "Data", items: "Kafka, PostgreSQL, Redshift, DynamoDB, Airflow, Glue" },
+              { domain: "Backend", items: "Go, Java 21, Spring Boot, FastAPI, GraphQL, Docker" },
+              { domain: "Cloud & AI", items: "AWS (SQS, Bedrock, Step Functions, Lambda), Terraform, local AI models with Ollama" },
+              { domain: "Trading systems", items: "C++, order books, backtesting" },
             ].map(({ domain, items }) => (
               <div key={domain}>
                 <h3 className="font-bold text-stone-900 text-sm mb-1.5">{domain}</h3>
@@ -272,8 +280,7 @@ export default function Home() {
             Hiring for this kind of work? I&apos;d like to hear about it.
           </h2>
           <p className="text-stone-500 text-sm max-w-md leading-relaxed mb-6">
-            The projects above are the best representation of how I work. If that&apos;s the kind of
-            engineer you need, my inbox is open.
+            The projects above show how I work. If that&apos;s the kind of engineer you need, my inbox is open.
           </p>
           <a
             href="mailto:karthicks399@gmail.com"

@@ -2,10 +2,10 @@ import Navbar from "../../../components/Navbar"
 
 export const metadata = {
   title: 'FinFlow — Sankar Kalyanakumar',
-  description: 'AI-native financial reconciliation engine. Five-pass matching, Kafka streaming, pgvector anomaly memory, and Ollama-powered break explanation — all free, all local.',
+  description: 'Compares two lists of payments and explains every mismatch: simple checks first, a locally run AI model for the leftovers. Built and tested on generated data.',
   openGraph: {
     title: 'FinFlow',
-    description: 'AI-native financial reconciliation engine with five-pass matching and Ollama-powered anomaly detection.',
+    description: 'Every payment mismatch has a reason. FinFlow works it out. Built on generated test data.',
     url: 'https://sankartk.dev/projects/finflow',
     images: [{ url: 'https://sankartk.dev/finflow_thumbnail.png', width: 1200, height: 627 }],
   },
@@ -25,9 +25,9 @@ export default function FinFlow() {
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">FinFlow</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">Every break has a reason. FinFlow finds it automatically.</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
-                Five-pass reconciliation engine over Kafka-streamed transactions. Deterministic passes handle 90%+
-                of breaks at high confidence. Ollama resolves the rest in plain language.
-                pgvector remembers every anomaly so patterns don&apos;t slip through twice.
+                Compares two lists of payments (say, the bank&apos;s and your own books) and explains every mismatch.
+                Simple rule-based checks run first. Only what&apos;s left goes to an AI model running on my own computer.
+                It also remembers past odd patterns. Built and tested on generated transactions, not real bank data.
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1">
                 {["Python","Apache Kafka","PostgreSQL","pgvector","Ollama","llama3.2","FastAPI","Strawberry GraphQL","Streamlit","Docker Compose","sentence-transformers"].map(t => (
@@ -58,20 +58,19 @@ export default function FinFlow() {
               <p className="text-slate-600 mt-3 italic">46 more breaks in the queue.</p>
             </div>
             <p className="text-gray-600 text-sm leading-relaxed">
-              Reconciliation breaks are inevitable. Timing drift, reference typos, rounding — they happen every day
-              across every payment system. The cost isn&apos;t the break. It&apos;s the analyst spending 20 minutes per break
-              ruling out the obvious cases before they can see the real problem.
+              Mismatches between two payment records are normal. A payment lands a day late, a reference has a typo,
+              an amount is rounded differently. The cost isn&apos;t the mismatch. It&apos;s the analyst who has to rule out all
+              the harmless explanations by hand before reaching the one that matters.
             </p>
             <p className="text-gray-600 text-sm leading-relaxed">
-              I built FinFlow to push the deterministic work into code. Exact matches go instantly.
-              Timing gaps get a 3-day tolerance window. Fuzzy references run Levenshtein distance.
-              Amount deltas get a 1% threshold pass. Only the truly ambiguous cases ever reach the LLM —
-              and the LLM is running locally via Ollama, zero API cost.
+              I built FinFlow to do that ruling-out automatically, with simple checks in order. Same amount and reference?
+              Match. Dates a few days apart? Probably just timing. A reference with a small typo? Still a match.
+              An amount off by under 1%? Probably rounding. Only what is still unexplained goes to an AI model,
+              and that model runs on my own computer, so there is no per-use cost.
             </p>
             <p className="text-gray-600 text-sm leading-relaxed">
-              The second layer is memory. pgvector stores a 384-dimension embedding of every anomaly explanation.
-              When a new anomaly fires, cosine similarity finds past anomalies that looked the same.
-              Patterns that recur get caught faster each time.
+              It also keeps a memory. Each odd pattern it flags is saved with a short explanation, so when something
+              similar shows up later it can say &ldquo;you&apos;ve seen this before.&rdquo;
             </p>
           </div>
 
@@ -96,10 +95,10 @@ export default function FinFlow() {
               <h4 className="font-bold text-gray-700 text-xs uppercase tracking-wide mb-3">Key metrics</h4>
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  ["Match Rate", "94%+"],
+                  ["Checks", "5, in order"],
                   ["Passes", "5"],
                   ["LLM Cost", "$0 (local)"],
-                  ["Latency", "60s cycle"],
+                  ["Re-checks", "every 60 s"],
                 ].map(([label, value]) => (
                   <div key={String(label)} className="flex flex-col">
                     <span className="text-[10px] text-gray-500 uppercase tracking-wide font-mono">{label}</span>
@@ -188,7 +187,7 @@ export default function FinFlow() {
         <div className="max-w-screen-xl mx-auto px-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-xs font-mono text-slate-500 mb-1">// live output</p>
+              <p className="text-xs font-mono text-slate-500 mb-1">// example screen: sample numbers on generated data, not a measured result</p>
               <h2 className="text-xl font-bold text-white">Streamlit dashboard</h2>
               <p className="text-slate-400 text-sm mt-1">Auto-refreshes every 30s. Four panels: KPIs, run history, pass breakdown, anomaly queue.</p>
             </div>
@@ -533,16 +532,16 @@ export default function FinFlow() {
         <div className="grid sm:grid-cols-3 gap-6">
           {[
             {
-              title: "Deterministic before probabilistic",
-              body: "Passes 1–4 use exact logic — no LLM involved. This means 90%+ of matches carry confidence ≥ 0.80 with zero token cost. Ollama is reserved for true residual ambiguity, keeping costs at zero and latency predictable.",
+              title: "Plain rules first, AI last",
+              body: "The first four checks are plain rules with no AI, so they are fast, free and give the same answer every time. The AI model is kept for the leftovers that nothing else could explain.",
             },
             {
-              title: "Kafka checkpoint replay",
-              body: "The consumer stores (topic, partition, offset) in PostgreSQL. On restart, it replays from the last committed offset. Combined with ON CONFLICT DO NOTHING inserts, the pipeline is fully idempotent — safe to kill and restart at any point.",
+              title: "Safe to stop and restart",
+              body: "The consumer saves its place in the stream in the database. After a restart it carries on from there, and inserting the same record twice is ignored, so it is safe to kill and restart at any point.",
             },
             {
-              title: "pgvector as anomaly memory",
-              body: "Every anomaly explanation is embedded to 384 dimensions via sentence-transformers and indexed with an IVFFlat cosine index. This lets the agent ask 'have we seen something like this before?' across all history in a single SQL query.",
+              title: "A memory for odd patterns",
+              body: "Each flagged pattern is saved in a form that lets the database find similar ones later, so the agent can ask 'have we seen something like this before?' across all history.",
             },
           ].map(({ title, body }) => (
             <div key={title} className="flex flex-col gap-2">

@@ -24,8 +24,8 @@ export default function MarketMicrostructure() {
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">market-microstructure</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">What happens inside an exchange between &ldquo;buy&rdquo; and &ldquo;filled&rdquo;?</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
-                A limit order book in C++20 that ingests NASDAQ&apos;s actual binary feed format (ITCH 5.0),
-                keeps the book current in nanoseconds, and detects four kinds of market manipulation in the same process.
+                A program that rebuilds an exchange&apos;s list of buy and sell orders (the &ldquo;order book&rdquo;) from NASDAQ&apos;s real
+                data format (ITCH 5.0), keeps it up to date in billionths of a second, and flags four kinds of market manipulation as it goes.
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1">
                 {["C++20","CMake","ITCH 5.0","Pool allocator","Fixed-point prices","ctest"].map(t => (
@@ -57,7 +57,7 @@ export default function MarketMicrostructure() {
               library doing the interesting part — just the feed, the book, and the detectors.
             </p>
             <div className="bg-slate-950 rounded-xl p-5 font-mono text-sm leading-relaxed border border-slate-800">
-              <p className="text-slate-500">$ ./build/benchmark</p>
+              <p className="text-slate-500">$ ./build/benchmark &nbsp;(Windows 11, GCC 14.2, -O2, one thread)</p>
               <p className="text-slate-400 mt-2">[bench] add_order&nbsp;&nbsp;&nbsp;&nbsp;: 672.7 ns/op&nbsp;&nbsp;(1.5M ops/sec)</p>
               <p className="text-slate-400">[bench] cancel_order : 29.1 ns/op&nbsp;&nbsp;&nbsp;(34.3M ops/sec)</p>
               <p className="text-slate-400">[bench] snapshot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1.0 ns/op</p>
@@ -72,7 +72,7 @@ export default function MarketMicrostructure() {
               <h4 className="font-bold text-rose-800 text-xs uppercase tracking-wide mb-3">What this shows</h4>
               <ul className="flex flex-col gap-2 text-sm text-rose-900">
                 <li>• I can write C++ that holds up under a benchmark, not just compiles</li>
-                <li>• I know what a cache line is and why alignas(64) matters</li>
+                <li>• I know how the hardware reads memory, and how that shows up in speed</li>
                 <li>• I can parse a binary wire protocol byte by byte — and test it byte by byte</li>
                 <li>• I understand how exchange matching actually works, not just the theory</li>
               </ul>
@@ -114,9 +114,9 @@ export default function MarketMicrostructure() {
         <h2 className="text-xl font-bold text-gray-900 mb-6">The parts I&apos;d defend in a review</h2>
         <div className="grid md:grid-cols-2 gap-4">
           {[
-            { t: "Pool allocator", d: "Orders live in a pre-allocated flat array with a free list. After warmup, add and cancel never call malloc. The pool doubles if it fills — in practice it doesn't." },
-            { t: "Fixed-point prices", d: "All prices are int64 in 1/10000-dollar units, exactly as they arrive on the wire. No floating-point equality bugs in price level lookups." },
-            { t: "Cache-line alignment", d: "Order is alignas(64). If this ever goes multi-threaded, two threads on adjacent orders won't invalidate each other's cache lines." },
+            { t: "Memory reserved up front", d: "Space for orders is set aside in advance, so adding or cancelling an order never has to ask the system for memory mid-trade (slow and unpredictable). If the space fills it doubles; in practice it doesn't." },
+            { t: "Prices as whole numbers", d: "Prices are stored as whole numbers in ten-thousandths of a dollar, exactly as they arrive. Decimal numbers can be off by a tiny amount and break equality checks; whole numbers can't." },
+            { t: "Laid out for the processor", d: "Each order is aligned to the processor's memory blocks. If this ever runs on several threads, two of them working on neighbouring orders won't slow each other down." },
             { t: "The tests are the spec", d: "14 tests including byte-level parser cases. The off-by-two bug I mentioned above is now a permanent regression test." },
           ].map(({ t, d }) => (
             <div key={t} className="rounded-xl bg-slate-950 p-5 border border-slate-800">
