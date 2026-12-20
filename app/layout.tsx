@@ -15,7 +15,14 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://sankartk.dev'),
   title: "Sankar Kalyanakumar — Engineering Portfolio",
-  description: "Software engineer building production-grade systems: ML forecasting, fleet ops, RAG pipelines, and bank reconciliation engines.",
+  description: "Software engineer with six years in financial data systems. Projects: an AI tool where a person approves risky actions, safe queue retries, reconciliation, compliance checks and trading-system testing. Code and write-ups for each.",
+  openGraph: {
+    title: "Sankar Kalyanakumar \u2014 Engineering Portfolio",
+    description: "I build systems where bad data can't hide. Nine projects with code and write-ups.",
+    url: "https://sankartk.dev",
+    siteName: "sankartk.dev",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

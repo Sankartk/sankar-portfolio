@@ -3,6 +3,20 @@ import Navbar from "../components/Navbar"
 const projects: { n: string; name: string; href: string; github: string; domain: string; spine: string; accent: string; hook: string; story: string; facts: string[][]; preview: (string | number)[][] | null; previewLabel: string | null }[] = [
   {
     n: "01",
+    name: "dlq-mcp",
+    href: "/projects/dlq-mcp",
+    github: "https://github.com/Sankartk/dlq-mcp",
+    domain: "AI tools \u00b7 Python + MCP",
+    spine: "bg-indigo-500",
+    accent: "text-indigo-700",
+    hook: "Give an AI the power to re-send production messages. How do you make that safe?",
+    story: "Lets an AI assistant look into a queue of failed messages and, only after a person says yes, send some back. It refuses to send without a practice run, caps the speed and size, and treats error text as untrusted because anyone can write instructions into it. 30 test questions score how an AI uses it; a simple keyword matcher fails every safety one. No real AI model has been scored yet, and it is tested against a stand-in, not a live queue.",
+    facts: [["tests", "80"], ["eval cases", "30"], ["every replay", "needs a person\u2019s OK"]],
+    preview: null,
+    previewLabel: null,
+  },
+  {
+    n: "02",
     name: "dlq-triage",
     href: "/projects/dlq-triage",
     github: "https://github.com/Sankartk/dlq-triage",
@@ -16,7 +30,7 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     previewLabel: null,
   },
   {
-    n: "02",
+    n: "03",
     name: "FinFlow",
     href: "/projects/finflow",
     github: "https://github.com/Sankartk/finflow",
@@ -30,7 +44,7 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     previewLabel: null,
   },
   {
-    n: "03",
+    n: "04",
     name: "regwatch",
     href: "/projects/regwatch",
     github: "https://github.com/Sankartk/regwatch",
@@ -44,7 +58,7 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     previewLabel: null,
   },
   {
-    n: "04",
+    n: "05",
     name: "alpha-engine",
     href: "/projects/alpha-engine",
     github: "https://github.com/Sankartk/alpha-engine",
@@ -58,7 +72,7 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     previewLabel: null,
   },
   {
-    n: "05",
+    n: "06",
     name: "market-microstructure",
     href: "/projects/market-microstructure",
     github: "https://github.com/Sankartk/market-microstructure",
@@ -72,7 +86,7 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     previewLabel: null,
   },
   {
-    n: "06",
+    n: "07",
     name: "CashCast",
     href: "/projects/cashcast",
     github: "https://github.com/Sankartk/cashcast",
@@ -86,7 +100,7 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     previewLabel: null,
   },
   {
-    n: "07",
+    n: "08",
     name: "Ops Copilot",
     href: "/projects/ops-copilot",
     github: "https://github.com/Sankartk/ops-copilot-bedrock",
@@ -100,7 +114,7 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     previewLabel: null,
   },
   {
-    n: "08",
+    n: "09",
     name: "FleetPulse",
     href: "/projects/fleetpulse",
     github: "https://github.com/Sankartk/fleetpulse",
@@ -155,6 +169,10 @@ export default function Home() {
                 <a href="https://linkedin.com/in/sankartk11" className="font-medium text-stone-500 hover:text-stone-900 transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://github.com/Sankartk" className="font-medium text-stone-500 hover:text-stone-900 transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
+              <p className="mt-5 text-xs text-stone-500">
+                <span className="font-semibold text-stone-700">Newest:</span>{" "}
+                <a href="/projects/dlq-mcp" className="underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900">dlq-mcp</a>, an AI-assistant tool where a person approves every risky action.
+              </p>
             </div>
           </div>
         </div>
@@ -253,6 +271,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* OPEN SOURCE */}
+      <section className="border-t border-stone-200">
+        <div className="max-w-4xl mx-auto px-6 py-12">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">Open-source contribution</h2>
+          <div className="flex flex-col gap-1.5 max-w-2xl">
+            <a href="https://github.com/beetbox/beets/pull/7279" className="text-[15px] font-semibold text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900" target="_blank" rel="noopener noreferrer">beets #7279: fix a crash when an item&apos;s album was deleted</a>
+            <p className="text-stone-500 text-sm leading-relaxed">
+              beets is a music library manager. When an album was removed while a song still pointed at it, reading that song crashed.
+              My change drops the stale reference and adds two tests, one that fails without the fix. Status: open, waiting for review from the maintainers.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* STACK */}
       <section className="border-t border-stone-200 bg-[#f4f3ef]">
         <div className="max-w-4xl mx-auto px-6 py-12">
@@ -261,7 +293,7 @@ export default function Home() {
             {[
               { domain: "Data", items: "Kafka, PostgreSQL, Redshift, DynamoDB, Airflow, Glue" },
               { domain: "Backend", items: "Go, Java 21, Spring Boot, FastAPI, GraphQL, Docker" },
-              { domain: "Cloud & AI", items: "AWS (SQS, Bedrock, Step Functions, Lambda), Terraform, local AI models with Ollama" },
+              { domain: "Cloud & AI", items: "AWS (SQS, Bedrock, Step Functions, Lambda), Terraform, MCP, Claude API, local AI models with Ollama" },
               { domain: "Trading systems", items: "C++, order books, backtesting" },
             ].map(({ domain, items }) => (
               <div key={domain}>
