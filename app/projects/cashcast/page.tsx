@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "CashCast — Sankar Kalyanakumar",
@@ -12,7 +13,7 @@ export default function CashCastPage() {
 
       {/* Back */}
       <div className="max-w-screen-xl mx-auto px-6 pt-8">
-        <a href="/" className="text-xs font-mono text-slate-500 hover:text-slate-300 transition-colors">← back</a>
+        <Link href="/" className="text-xs font-mono text-slate-500 hover:text-slate-300 transition-colors">← back</Link>
       </div>
 
       {/* Hero */}
@@ -36,7 +37,7 @@ export default function CashCastPage() {
 
       {/* Problem */}
       <section className="max-w-screen-xl mx-auto px-6 pb-10 border-t border-slate-800 pt-10">
-        <p className="text-xs font-mono text-slate-500 mb-4 uppercase tracking-widest">// the problem</p>
+        <p className="text-xs font-mono text-slate-500 mb-4 uppercase tracking-widest">{"// the problem"}</p>
         <div className="border-l-4 border-cyan-500 pl-6 mb-8">
           <p className="text-white text-2xl font-semibold leading-snug">
             &ldquo;A branch manager orders cash based on last week and a gut feeling. She always adds 20% extra — because running dry is a customer service disaster. That extra 20% sits in a vault earning nothing.&rdquo;
@@ -72,7 +73,7 @@ export default function CashCastPage() {
 
       {/* How it works */}
       <section className="max-w-screen-xl mx-auto px-6 pb-10 border-t border-slate-800 pt-10">
-        <p className="text-xs font-mono text-slate-500 mb-6 uppercase tracking-widest">// how it works</p>
+        <p className="text-xs font-mono text-slate-500 mb-6 uppercase tracking-widest">{"// how it works"}</p>
         <div className="grid md:grid-cols-2 gap-8">
           <div className="flex flex-col gap-6">
             <div>
@@ -101,7 +102,7 @@ export default function CashCastPage() {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <p className="text-xs font-mono text-slate-500 mb-1">// ML pipeline per branch</p>
+            <p className="text-xs font-mono text-slate-500 mb-1">{"// ML pipeline per branch"}</p>
             <svg viewBox="0 0 360 200" width="100%" className="rounded-lg border border-slate-800 bg-slate-900">
               <defs>
                 <marker id="ar-cc" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
@@ -155,7 +156,7 @@ export default function CashCastPage() {
 
               {/* Narrative */}
               <rect x="8" y="170" width="348" height="24" rx="4" fill="#0f172a" stroke="#334155" strokeWidth="1"/>
-              <text x="10" y="185" fontSize="7" fill="#64748b" fontFamily="monospace">// narrative: "BRK-001: Next-week demand +18% above 90d median. Peak Mar 20 at $52,400."</text>
+              <text x="10" y="185" fontSize="7" fill="#64748b" fontFamily="monospace">{'// narrative: "BRK-001: Next-week demand +18% above 90d median. Peak Mar 20 at $52,400."'}</text>
             </svg>
 
             <div className="rounded-lg border border-slate-700 bg-[#0f1117] p-4">
@@ -180,7 +181,7 @@ export default function CashCastPage() {
 
       {/* What changed */}
       <section className="max-w-screen-xl mx-auto px-6 pb-10 border-t border-slate-800 pt-10">
-        <p className="text-xs font-mono text-slate-500 mb-6 uppercase tracking-widest">// what operators actually see</p>
+        <p className="text-xs font-mono text-slate-500 mb-6 uppercase tracking-widest">{"// what operators actually see"}</p>
         <ul className="flex flex-col gap-3">
           {[
             "6 branch health cards show vault level, forecast confidence, and anomaly status at a glance — no login required to check if a branch is about to run low",
@@ -200,7 +201,7 @@ export default function CashCastPage() {
 
       {/* DASHBOARD SECTION */}
       <section className="max-w-screen-xl mx-auto px-6 pb-10 border-t border-slate-800 pt-10">
-        <p className="text-xs font-mono text-slate-500 mb-2 uppercase tracking-widest">// ops dashboard (sample numbers on generated data)</p>
+        <p className="text-xs font-mono text-slate-500 mb-2 uppercase tracking-widest">{"// ops dashboard (sample numbers on generated data)"}</p>
         <h2 className="text-xl font-bold text-white mb-1">Branch Intelligence Dashboard</h2>
         <p className="text-slate-400 text-sm mb-6">Plotly.js + FastAPI &mdash; branch health cards, 14-day forecast with confidence bands, per-branch order recommendations, anomaly flags, AI narrative</p>
 
@@ -232,7 +233,7 @@ export default function CashCastPage() {
           {/* forecast chart + branch recs */}
           <div className="grid md:grid-cols-3 gap-0">
             <div className="md:col-span-2 p-5 border-r border-slate-800">
-              <p className="text-[10px] font-mono text-slate-500 mb-3">// 14-day demand forecast &mdash; BRK-01 Downtown (with confidence band)</p>
+              <p className="text-[10px] font-mono text-slate-500 mb-3">{"// 14-day demand forecast \u2014 BRK-01 Downtown (with confidence band)"}</p>
               <svg viewBox="0 0 340 90" width="100%">
                 {[15,33,51,69].map(y => (
                   <line key={y} x1="30" y1={y} x2="340" y2={y} stroke="#1e293b" strokeWidth="0.8"/>
@@ -263,7 +264,7 @@ export default function CashCastPage() {
 
             {/* branch order recs */}
             <div className="p-5">
-              <p className="text-[10px] font-mono text-slate-500 mb-3">// per-branch order recs</p>
+              <p className="text-[10px] font-mono text-slate-500 mb-3">{"// per-branch order recs"}</p>
               <div className="flex flex-col gap-2">
                 {[
                   ["BRK-01","$148K","#4ade80",59],
@@ -283,7 +284,7 @@ export default function CashCastPage() {
                 ))}
               </div>
               <div className="mt-4 pt-3 border-t border-slate-800">
-                <p className="text-[10px] font-mono text-slate-500 mb-1">// AI narrative &mdash; BRK-01</p>
+                <p className="text-[10px] font-mono text-slate-500 mb-1">{"// AI narrative \u2014 BRK-01"}</p>
                 <p className="text-[10px] text-slate-400 leading-relaxed italic">&ldquo;14-day demand +18% above 90d median. Peak Thu Mar-19 at $52K. 1 anomaly flagged Mar-11.&rdquo;</p>
               </div>
             </div>
@@ -291,7 +292,7 @@ export default function CashCastPage() {
 
           {/* branch health cards row */}
           <div className="border-t border-slate-800 p-5">
-            <p className="text-[10px] font-mono text-slate-500 mb-3">// branch health overview</p>
+            <p className="text-[10px] font-mono text-slate-500 mb-3">{"// branch health overview"}</p>
             <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
               {[
                 ["BRK-01","$312K","healthy","#4ade80"],
@@ -319,7 +320,7 @@ export default function CashCastPage() {
             className="text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors">
             GitHub →
           </a>
-          <a href="/" className="text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors">← All projects</a>
+          <Link href="/" className="text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors">← All projects</Link>
         </div>
       </section>
 

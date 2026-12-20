@@ -1,3 +1,5 @@
+import Link from "next/link"
+import Image from "next/image"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -20,7 +22,7 @@ export default function DlqTriage() {
         <div className="max-w-screen-xl mx-auto px-6 pt-10 pb-9">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</a>
+              <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</Link>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">dlq-triage</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">Failed messages pile up in a queue. Which ones are the same problem, and is it safe to retry them?</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
@@ -44,7 +46,7 @@ export default function DlqTriage() {
         <div className="grid md:grid-cols-5 gap-10">
           <div className="md:col-span-3 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-mono text-gray-400 mb-1">// why this exists</p>
+              <p className="text-xs font-mono text-gray-400 mb-1">{"// why this exists"}</p>
               <h2 className="text-xl font-bold text-gray-900">A pile of failures with no way to tell them apart</h2>
             </div>
             <p className="text-gray-600 text-sm leading-relaxed">
@@ -61,7 +63,7 @@ export default function DlqTriage() {
             </p>
 
             <div className="rounded-xl border border-gray-200 overflow-hidden">
-              <p className="text-xs font-mono text-gray-400 px-5 pt-4">// the test data: 24 failed messages</p>
+              <p className="text-xs font-mono text-gray-400 px-5 pt-4">{"// the test data: 24 failed messages"}</p>
               <table className="w-full text-sm mt-2">
                 <thead>
                   <tr className="text-left text-xs text-gray-500">
@@ -106,18 +108,18 @@ export default function DlqTriage() {
 
       {/* SCREENSHOTS */}
       <section className="max-w-screen-xl mx-auto px-6 py-10 border-b border-gray-100">
-        <p className="text-xs font-mono text-gray-400 mb-1">// what it looks like</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// what it looks like"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-2">Real screenshots from a test run</h2>
         <p className="text-gray-500 text-sm mb-6 max-w-2xl">
           Taken from the running app against a local test queue, not mock-ups.
         </p>
         <div className="grid md:grid-cols-2 gap-6">
           <figure>
-            <img src="/projects/dlq-triage/overview.png" alt="Overview page: three groups of failures with counts" className="rounded-xl border border-gray-200 w-full" />
+            <Image src="/projects/dlq-triage/overview.png" width={1200} height={800} alt="Overview page: three groups of failures with counts" className="rounded-xl border border-gray-200 w-full h-auto" />
             <figcaption className="text-xs text-gray-500 mt-2">The overview. Three problems, not 24 messages.</figcaption>
           </figure>
           <figure>
-            <img src="/projects/dlq-triage/group-replaying.png" alt="A group being sent back, showing 2 of 7 sent" className="rounded-xl border border-gray-200 w-full" />
+            <Image src="/projects/dlq-triage/group-replaying.png" width={991} height={1106} alt="A group being sent back, showing 2 of 7 sent" className="rounded-xl border border-gray-200 w-full h-auto" />
             <figcaption className="text-xs text-gray-500 mt-2">Sending one group back, caught at 2 of 7. A stop button is always there.</figcaption>
           </figure>
         </div>
@@ -125,7 +127,7 @@ export default function DlqTriage() {
 
       {/* SAFETY */}
       <section className="max-w-screen-xl mx-auto px-6 py-10 border-b border-gray-100">
-        <p className="text-xs font-mono text-gray-400 mb-1">// the safety features</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// the safety features"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-6">What stops it from making things worse</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
@@ -143,7 +145,7 @@ export default function DlqTriage() {
           ))}
         </div>
         <div className="mt-4 rounded-xl border border-gray-200 overflow-hidden max-w-3xl">
-          <img src="/projects/dlq-triage/history.png" alt="Audit log listing practice runs and replays with names and times" className="w-full" />
+          <Image src="/projects/dlq-triage/history.png" width={1006} height={627} alt="Audit log listing practice runs and replays with names and times" className="w-full h-auto" />
           <p className="text-xs text-gray-500 px-5 py-3 bg-gray-50 border-t border-gray-100">The log after two practice runs and two real ones.</p>
         </div>
       </section>
@@ -179,7 +181,7 @@ export default function DlqTriage() {
 
       {/* WHAT I BUILT */}
       <section className="max-w-screen-xl mx-auto px-6 py-10">
-        <p className="text-xs font-mono text-gray-400 mb-1">// how it was built</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// how it was built"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-4">One program, tested end to end</h2>
         <p className="text-gray-600 text-sm leading-relaxed max-w-2xl mb-3">
           The backend is Go with a GraphQL interface, the dashboard is React, and both ship inside a single program with a
@@ -193,7 +195,7 @@ export default function DlqTriage() {
         </p>
         <div className="flex gap-5">
           <a href="https://github.com/Sankartk/dlq-triage" className="text-sm font-bold text-teal-700 hover:text-teal-600 transition-colors" target="_blank" rel="noopener noreferrer">Read the full README on GitHub &rarr;</a>
-          <a href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</a>
+          <Link href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</Link>
         </div>
       </section>
     </main>

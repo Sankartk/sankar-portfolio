@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -20,7 +21,7 @@ export default function MarketMicrostructure() {
         <div className="max-w-screen-xl mx-auto px-6 pt-10 pb-9">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</a>
+              <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</Link>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">market-microstructure</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">What happens inside an exchange between &ldquo;buy&rdquo; and &ldquo;filled&rdquo;?</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
@@ -43,7 +44,7 @@ export default function MarketMicrostructure() {
         <div className="grid md:grid-cols-5 gap-10">
           <div className="md:col-span-3 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-mono text-gray-400 mb-1">// why this exists</p>
+              <p className="text-xs font-mono text-gray-400 mb-1">{"// why this exists"}</p>
               <h2 className="text-xl font-bold text-gray-900">The problem I gave myself</h2>
             </div>
             <p className="text-gray-600 text-sm leading-relaxed">
@@ -90,7 +91,7 @@ export default function MarketMicrostructure() {
 
       {/* WHAT IT DETECTS */}
       <section className="max-w-screen-xl mx-auto px-6 py-10 border-b border-gray-100">
-        <p className="text-xs font-mono text-gray-400 mb-1">// the surveillance layer</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// the surveillance layer"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-6">Four manipulation patterns, caught in-process</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {[
@@ -110,7 +111,7 @@ export default function MarketMicrostructure() {
 
       {/* DESIGN */}
       <section className="max-w-screen-xl mx-auto px-6 py-10">
-        <p className="text-xs font-mono text-gray-400 mb-1">// design decisions</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// design decisions"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-6">The parts I&apos;d defend in a review</h2>
         <div className="grid md:grid-cols-2 gap-4">
           {[
@@ -127,7 +128,7 @@ export default function MarketMicrostructure() {
         </div>
         <div className="mt-8 flex gap-5">
           <a href="https://github.com/Sankartk/market-microstructure" className="text-sm font-bold text-rose-600 hover:text-rose-500 transition-colors" target="_blank" rel="noopener noreferrer">Read the full README on GitHub &rarr;</a>
-          <a href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</a>
+          <Link href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</Link>
         </div>
       </section>
     </main>

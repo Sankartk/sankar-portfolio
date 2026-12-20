@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -20,7 +21,7 @@ export default function AlphaEngine() {
         <div className="max-w-screen-xl mx-auto px-6 pt-10 pb-9">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</a>
+              <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</Link>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">alpha-engine</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">Everyone has a strategy that &ldquo;would have worked.&rdquo; Almost nobody can prove it.</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
@@ -44,7 +45,7 @@ export default function AlphaEngine() {
         <div className="grid md:grid-cols-5 gap-10">
           <div className="md:col-span-3 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-mono text-gray-400 mb-1">// why this exists</p>
+              <p className="text-xs font-mono text-gray-400 mb-1">{"// why this exists"}</p>
               <h2 className="text-xl font-bold text-gray-900">Three ways backtests lie</h2>
             </div>
             <p className="text-gray-600 text-sm leading-relaxed">
@@ -91,7 +92,7 @@ export default function AlphaEngine() {
 
       {/* STRATEGIES */}
       <section className="max-w-screen-xl mx-auto px-6 py-10 border-b border-gray-100">
-        <p className="text-xs font-mono text-gray-400 mb-1">// what ships with it</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// what ships with it"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-6">Two strategies, deliberately simple</h2>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="rounded-xl bg-slate-950 p-5 border border-slate-800">
@@ -117,7 +118,7 @@ export default function AlphaEngine() {
 
       {/* METRICS */}
       <section className="max-w-screen-xl mx-auto px-6 py-10">
-        <p className="text-xs font-mono text-gray-400 mb-1">// the report card</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// the report card"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-4">Thirteen metrics, because Sharpe alone isn&apos;t enough</h2>
         <p className="text-gray-600 text-sm leading-relaxed max-w-2xl mb-6">
           Return, volatility, Sharpe (return per unit of risk), max drawdown (the biggest fall from a peak), win rate, tail-loss measures and more —
@@ -127,7 +128,7 @@ export default function AlphaEngine() {
         </p>
         <div className="flex gap-5">
           <a href="https://github.com/Sankartk/alpha-engine" className="text-sm font-bold text-emerald-600 hover:text-emerald-500 transition-colors" target="_blank" rel="noopener noreferrer">Read the full README on GitHub &rarr;</a>
-          <a href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</a>
+          <Link href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</Link>
         </div>
       </section>
     </main>

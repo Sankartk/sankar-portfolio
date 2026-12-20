@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -20,7 +21,7 @@ export default function Regwatch() {
         <div className="max-w-screen-xl mx-auto px-6 pt-10 pb-9">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</a>
+              <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</Link>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">regwatch</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">An AI wrote a trading signal. Who checks it before money moves?</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
@@ -43,7 +44,7 @@ export default function Regwatch() {
         <div className="grid md:grid-cols-5 gap-10">
           <div className="md:col-span-3 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-mono text-gray-400 mb-1">// why this exists</p>
+              <p className="text-xs font-mono text-gray-400 mb-1">{"// why this exists"}</p>
               <h2 className="text-xl font-bold text-gray-900">This stopped being hypothetical</h2>
             </div>
             <p className="text-gray-600 text-sm leading-relaxed">
@@ -89,7 +90,7 @@ export default function Regwatch() {
 
       {/* RULES */}
       <section className="max-w-screen-xl mx-auto px-6 py-10 border-b border-gray-100">
-        <p className="text-xs font-mono text-gray-400 mb-1">// the gate</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// the gate"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-6">Five rules, two speeds</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
@@ -118,7 +119,7 @@ export default function Regwatch() {
 
       {/* AUDIT */}
       <section className="max-w-screen-xl mx-auto px-6 py-10">
-        <p className="text-xs font-mono text-gray-400 mb-1">// the trail</p>
+        <p className="text-xs font-mono text-gray-400 mb-1">{"// the trail"}</p>
         <h2 className="text-xl font-bold text-gray-900 mb-4">Six months later, &ldquo;why did this trade go through?&rdquo; is a query, not an archaeology project</h2>
         <p className="text-gray-600 text-sm leading-relaxed max-w-2xl mb-6">
           Every check writes a new row (the code never edits or deletes one, though the database itself doesn&apos;t enforce that yet): what was proposed, which rules ran, what they found, when. Indexed by
@@ -126,7 +127,7 @@ export default function Regwatch() {
         </p>
         <div className="flex gap-5">
           <a href="https://github.com/Sankartk/regwatch" className="text-sm font-bold text-amber-600 hover:text-amber-500 transition-colors" target="_blank" rel="noopener noreferrer">Read the full README on GitHub &rarr;</a>
-          <a href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</a>
+          <Link href="/" className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">&larr; Back to all projects</Link>
         </div>
       </section>
     </main>

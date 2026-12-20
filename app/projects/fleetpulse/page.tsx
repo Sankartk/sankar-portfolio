@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -20,7 +21,7 @@ export default function FleetPulse() {
         <div className="max-w-screen-xl mx-auto px-6 pt-10 pb-9">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</a>
+              <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</Link>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">FleetPulse</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">One dashboard. Every truck. No more surprises on the road.</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
@@ -43,7 +44,7 @@ export default function FleetPulse() {
         <div className="grid md:grid-cols-5 gap-10">
           <div className="md:col-span-3 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-mono text-gray-400 mb-1">// dispatch.log — 07:42:11</p>
+              <p className="text-xs font-mono text-gray-400 mb-1">{"// dispatch.log \u2014 07:42:11"}</p>
               <h2 className="text-xl font-bold text-gray-900">The problem</h2>
             </div>
             <div className="bg-slate-950 rounded-xl p-5 font-mono text-sm leading-relaxed border border-slate-800">
@@ -118,7 +119,7 @@ export default function FleetPulse() {
 
         {/* entity diagram */}
         <div className="bg-slate-950 rounded-xl border border-slate-800 p-6 mb-6">
-          <p className="text-xs font-mono text-slate-500 mb-4">// entity relationships</p>
+          <p className="text-xs font-mono text-slate-500 mb-4">{"// entity relationships"}</p>
           <svg viewBox="0 0 640 180" width="100%" className="overflow-visible">
             <defs>
               <marker id="arr" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
@@ -171,7 +172,7 @@ export default function FleetPulse() {
 
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-slate-950 rounded-xl border border-slate-800 p-5">
-            <p className="text-xs font-mono text-slate-500 mb-3">// MaintenanceService.markOverdueRecords()</p>
+            <p className="text-xs font-mono text-slate-500 mb-3">{"// MaintenanceService.markOverdueRecords()"}</p>
             <pre className="text-xs text-slate-300 leading-relaxed overflow-x-auto">{`@Transactional
 public int markOverdueRecords() {
   LocalDate today = LocalDate.now();
@@ -183,7 +184,7 @@ public int markOverdueRecords() {
 }`}</pre>
           </div>
           <div className="bg-slate-950 rounded-xl border border-slate-800 p-5">
-            <p className="text-xs font-mono text-slate-500 mb-3">// AlertService.generateMaintenanceAlerts()</p>
+            <p className="text-xs font-mono text-slate-500 mb-3">{"// AlertService.generateMaintenanceAlerts()"}</p>
             <pre className="text-xs text-slate-300 leading-relaxed overflow-x-auto">{`public void generateMaintenanceAlerts() {
   repository.findOverdue().forEach(r -> {
     // idempotency guard — no duplicate alerts
@@ -239,7 +240,7 @@ public int markOverdueRecords() {
           <div className="grid md:grid-cols-3 gap-0">
             {/* cost trend — 2/3 */}
             <div className="md:col-span-2 p-5 border-r border-slate-800">
-              <p className="text-[10px] font-mono text-slate-500 mb-3">// maintenance cost trend — last 6 months</p>
+              <p className="text-[10px] font-mono text-slate-500 mb-3">{"// maintenance cost trend \u2014 last 6 months"}</p>
               <svg viewBox="0 0 340 80" width="100%">
                 {/* grid lines */}
                 {[10, 30, 50, 70].map(y => (
@@ -270,7 +271,7 @@ public int markOverdueRecords() {
 
             {/* fleet status doughnut — 1/3 */}
             <div className="p-5">
-              <p className="text-[10px] font-mono text-slate-500 mb-3">// fleet status</p>
+              <p className="text-[10px] font-mono text-slate-500 mb-3">{"// fleet status"}</p>
               <div className="flex flex-col items-center gap-2">
                 <svg viewBox="0 0 80 80" width="80" height="80">
                   {/* doughnut: active=5/8, maint=2/8, retired=1/8 */}
@@ -297,7 +298,7 @@ public int markOverdueRecords() {
 
           {/* alerts table */}
           <div className="border-t border-slate-800 p-5">
-            <p className="text-[10px] font-mono text-slate-500 mb-3">// unresolved alerts</p>
+            <p className="text-[10px] font-mono text-slate-500 mb-3">{"// unresolved alerts"}</p>
             <div className="rounded-lg border border-slate-800 overflow-hidden">
               <div className="grid grid-cols-4 bg-slate-900 px-3 py-1.5">
                 {["Vehicle","Type","Severity","Message"].map(h => (

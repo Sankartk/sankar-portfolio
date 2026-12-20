@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -21,7 +22,7 @@ export default function FinFlow() {
         <div className="max-w-screen-xl mx-auto px-6 pt-10 pb-9">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</a>
+              <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</Link>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">FinFlow</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">Every break has a reason. FinFlow finds it automatically.</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
@@ -45,7 +46,7 @@ export default function FinFlow() {
         <div className="grid md:grid-cols-5 gap-10">
           <div className="md:col-span-3 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-mono text-gray-400 mb-1">// recon_run_2024-09-01.log</p>
+              <p className="text-xs font-mono text-gray-400 mb-1">{"// recon_run_2024-09-01.log"}</p>
               <h2 className="text-xl font-bold text-gray-900">The problem</h2>
             </div>
             <div className="bg-slate-950 rounded-xl p-5 font-mono text-sm leading-relaxed border border-slate-800">
@@ -187,7 +188,7 @@ export default function FinFlow() {
         <div className="max-w-screen-xl mx-auto px-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-xs font-mono text-slate-500 mb-1">// example screen: sample numbers on generated data, not a measured result</p>
+              <p className="text-xs font-mono text-slate-500 mb-1">{"// example screen: sample numbers on generated data, not a measured result"}</p>
               <h2 className="text-xl font-bold text-white">Streamlit dashboard</h2>
               <p className="text-slate-400 text-sm mt-1">Auto-refreshes every 30s. Four panels: KPIs, run history, pass breakdown, anomaly queue.</p>
             </div>
@@ -224,7 +225,7 @@ export default function FinFlow() {
           <div className="grid sm:grid-cols-3 gap-0 border-x border-b border-slate-800">
             {/* run history chart */}
             <div className="sm:col-span-2 p-4 border-b sm:border-b-0 sm:border-r border-slate-800">
-              <p className="text-[9px] font-mono text-slate-500 mb-3">// match rate trend &mdash; last 10 runs</p>
+              <p className="text-[9px] font-mono text-slate-500 mb-3">{"// match rate trend \u2014 last 10 runs"}</p>
               <svg viewBox="0 0 300 80" width="100%">
                 {[16,32,48,64].map(y => (
                   <line key={y} x1="32" y1={y} x2="300" y2={y} stroke="#1e293b" strokeWidth="0.6"/>
@@ -249,7 +250,7 @@ export default function FinFlow() {
 
             {/* pass breakdown */}
             <div className="p-4">
-              <p className="text-[9px] font-mono text-slate-500 mb-3">// run #48 pass breakdown</p>
+              <p className="text-[9px] font-mono text-slate-500 mb-3">{"// run #48 pass breakdown"}</p>
               <div className="flex flex-col gap-2">
                 {[
                   ["Exact Match",      1243, "#a78bfa", 66],
@@ -285,7 +286,7 @@ export default function FinFlow() {
           {/* anomaly queue */}
           <div className="rounded-b-xl border-x border-b border-slate-800 bg-[#0f172a] p-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[9px] font-mono text-slate-500">// open anomalies (3)</p>
+              <p className="text-[9px] font-mono text-slate-500">{"// open anomalies (3)"}</p>
               <span className="text-[9px] font-mono text-slate-600">sorted by severity</span>
             </div>
             <div className="flex flex-col gap-2">
@@ -437,7 +438,7 @@ export default function FinFlow() {
       {/* ANOMALY RESOLUTION WORKFLOW */}
       <section className="bg-slate-950 py-12 border-y border-slate-800">
         <div className="max-w-screen-xl mx-auto px-6">
-          <p className="text-xs font-mono text-slate-500 mb-1">// agent output</p>
+          <p className="text-xs font-mono text-slate-500 mb-1">{"// agent output"}</p>
           <h2 className="text-xl font-bold text-white mb-2">Anomaly resolution in practice</h2>
           <p className="text-slate-400 text-sm mb-8 max-w-2xl">
             From raw unmatched transactions to Ollama explanation to pgvector similarity search to analyst resolution &mdash; the full loop.

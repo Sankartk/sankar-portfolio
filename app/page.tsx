@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Navbar from "../components/Navbar"
 
 const projects: { n: string; name: string; href: string; github: string; domain: string; spine: string; accent: string; hook: string; story: string; facts: string[][]; preview: (string | number)[][] | null; previewLabel: string | null }[] = [
@@ -145,8 +146,11 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-start gap-8">
-            <img
+            <Image
               src="/profile.jpg"
+              width={80}
+              height={80}
+              priority
               className="w-20 h-20 rounded-2xl object-cover border border-stone-200 flex-shrink-0"
               alt="Sankar"
             />
@@ -164,6 +168,18 @@ export default function Home() {
                 And put a person in the loop before anything that can&apos;t be undone.
                 Below are my projects. Each has its code on GitHub and a short write-up.
               </p>
+              <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3 max-w-xl border-t border-stone-200 pt-5">
+                {[
+                  ["Experience", "6 years, financial data systems"],
+                  ["Languages", "Go, Java, Python, C++"],
+                  ["Platforms", "AWS, Kafka, PostgreSQL"],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-[10px] uppercase tracking-widest text-stone-400">{k}</dt>
+                    <dd className="text-[13px] font-semibold text-stone-800">{v}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className="flex gap-5 mt-6 text-sm">
                 <a href="mailto:karthicks399@gmail.com" className="font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900 transition-all">karthicks399@gmail.com</a>
                 <a href="https://linkedin.com/in/sankartk11" className="font-medium text-stone-500 hover:text-stone-900 transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</a>

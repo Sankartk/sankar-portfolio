@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -22,7 +23,7 @@ export default function LedgerReconcilerPage() {
           <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-3">
             $ cat projects/ledger-reconciler/README.md
           </p>
-          <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors mb-3 inline-block">&larr; Back</a>
+          <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors mb-3 inline-block">&larr; Back</Link>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
             Ledger Reconciler
           </h1>
@@ -409,7 +410,7 @@ unresolved                    2       5,200.00       1d`}</pre>
                           { x: 10,  w: 148, label: "exact",       n: "315", color: "#34d399" },
                           { x: 60,  w: 40,  label: "ref_amount",  n: "20",  color: "#fbbf24" },
                           { x: 110, w: 12,  label: "fuzzy_amt",   n: "6",   color: "#a78bfa" },
-                        ].map(({ x, w, label, n, color }, i) => (
+                        ].map(({ x, w, label, n, color }) => (
                           <g key={label}>
                             <rect x={x} y={60 - w * 0.35} width="36" height={w * 0.35} rx="3" fill={color} opacity="0.9"/>
                             <text x={x + 18} y={58 - w * 0.35} textAnchor="middle" fontSize="8" fill="#f1f5f9" fontWeight="bold">{n}</text>
@@ -535,12 +536,12 @@ unresolved                    2       5,200.00       1d`}</pre>
           >
             GitHub →
           </a>
-          <a
+          <Link
             href="/"
             className="inline-flex items-center gap-2 bg-white border border-gray-200 text-gray-700 text-sm font-bold px-5 py-3 rounded-xl hover:bg-gray-50 transition-colors"
           >
             ← Back to portfolio
-          </a>
+          </Link>
         </div>
       </section>
 

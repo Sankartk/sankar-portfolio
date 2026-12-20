@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Navbar from "../../../components/Navbar"
 
 export const metadata = {
@@ -21,7 +22,7 @@ export default function OpsCopilot() {
         <div className="max-w-screen-xl mx-auto px-6 pt-10 pb-9">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <a href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</a>
+              <Link href="/" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">&larr; Back</Link>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">Ops Copilot</h1>
               <p className="text-slate-200 text-base font-semibold mt-1">What if your runbooks could answer the phone at 2am?</p>
               <p className="text-slate-400 text-sm max-w-xl leading-relaxed">
@@ -46,7 +47,7 @@ export default function OpsCopilot() {
           {/* problem statement */}
           <div className="md:col-span-3 flex flex-col gap-5">
             <div>
-              <p className="text-xs font-mono text-gray-400 mb-1">// incident.log — 02:17:43</p>
+              <p className="text-xs font-mono text-gray-400 mb-1">{"// incident.log \u2014 02:17:43"}</p>
               <h2 className="text-xl font-bold text-gray-900">The problem</h2>
             </div>
             <div className="bg-slate-950 rounded-xl p-5 font-mono text-sm leading-relaxed border border-slate-800">
@@ -188,7 +189,7 @@ export default function OpsCopilot() {
           </div>
           <div className="grid md:grid-cols-2 gap-6 mt-2">
             <div className="bg-slate-950 rounded-xl p-5 border border-slate-800">
-              <h4 className="font-mono text-blue-400 text-xs mb-3">// indexing</h4>
+              <h4 className="font-mono text-blue-400 text-xs mb-3">{"// indexing"}</h4>
               <ul className="flex flex-col gap-2 text-sm text-slate-300">
                 {[
                   ["data/*.md", "Runbooks are plain Markdown files"],
@@ -206,7 +207,7 @@ export default function OpsCopilot() {
               </ul>
             </div>
             <div className="bg-slate-950 rounded-xl p-5 border border-slate-800">
-              <h4 className="font-mono text-blue-400 text-xs mb-3">// query</h4>
+              <h4 className="font-mono text-blue-400 text-xs mb-3">{"// query"}</h4>
               <ul className="flex flex-col gap-2">
                 {[
                   ["same model", "Encodes question at query time"],
@@ -374,7 +375,7 @@ curl "https://<api-gw-id>.execute-api.us-east-1.amazonaws.com/prod/approve?token
             {/* left: chat panel */}
             <div className="md:col-span-2 p-5 border-r border-slate-800 flex flex-col gap-4">
               <div>
-                <p className="text-[10px] font-mono text-slate-500 mb-2">// runbook context loaded</p>
+                <p className="text-[10px] font-mono text-slate-500 mb-2">{"// runbook context loaded"}</p>
                 <div className="flex flex-col gap-1.5 text-xs">
                   {[
                     ["alb-runbook.md", "12 chunks"],
@@ -389,13 +390,13 @@ curl "https://<api-gw-id>.execute-api.us-east-1.amazonaws.com/prod/approve?token
                 </div>
               </div>
               <div>
-                <p className="text-[10px] font-mono text-slate-500 mb-2">// cosine similarity threshold: 0.72</p>
+                <p className="text-[10px] font-mono text-slate-500 mb-2">{"// cosine similarity threshold: 0.72"}</p>
                 <div className="h-1.5 bg-slate-800 rounded overflow-hidden">
                   <div className="h-1.5 bg-blue-500 rounded" style={{ width: "72%" }}/>
                 </div>
               </div>
               <div>
-                <p className="text-[10px] font-mono text-slate-500 mb-2">// model: nomic-embed-text (local via Ollama)</p>
+                <p className="text-[10px] font-mono text-slate-500 mb-2">{"// model: nomic-embed-text (local via Ollama)"}</p>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-green-400"/>
                   <span className="text-[10px] text-green-400 font-mono">FAISS index ready &mdash; 28 vectors</span>
@@ -406,7 +407,7 @@ curl "https://<api-gw-id>.execute-api.us-east-1.amazonaws.com/prod/approve?token
             {/* right: query + response */}
             <div className="md:col-span-3 p-5 flex flex-col gap-4">
               <div>
-                <p className="text-[10px] font-mono text-slate-500 mb-2">// incident query</p>
+                <p className="text-[10px] font-mono text-slate-500 mb-2">{"// incident query"}</p>
                 <div className="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5">
                   <span className="text-sm font-mono text-slate-300 flex-1">prod-db disk full &mdash; what do I do?</span>
                   <span className="text-xs bg-blue-700 text-white px-3 py-1 rounded font-bold cursor-default">ask</span>
@@ -414,7 +415,7 @@ curl "https://<api-gw-id>.execute-api.us-east-1.amazonaws.com/prod/approve?token
               </div>
 
               <div>
-                <p className="text-[10px] font-mono text-slate-500 mb-2">// retrieved chunk &mdash; top-1 of 3</p>
+                <p className="text-[10px] font-mono text-slate-500 mb-2">{"// retrieved chunk \u2014 top-1 of 3"}</p>
                 <div className="bg-slate-900 rounded-lg border border-slate-800 p-4 flex flex-col gap-2">
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] bg-slate-800 text-blue-300 font-mono px-2 py-1 rounded">runbooks/rds-runbook.md #L42</span>
@@ -434,7 +435,7 @@ curl "https://<api-gw-id>.execute-api.us-east-1.amazonaws.com/prod/approve?token
               </div>
 
               <div>
-                <p className="text-[10px] font-mono text-slate-500 mb-2">// remediation gate &mdash; approval required</p>
+                <p className="text-[10px] font-mono text-slate-500 mb-2">{"// remediation gate \u2014 approval required"}</p>
                 <div className="bg-slate-900 rounded-lg border border-yellow-700 p-4 flex flex-col gap-3">
                   <div className="flex items-center gap-2">
                     <span className="text-yellow-400 text-xs">&#9888;</span>
@@ -625,7 +626,7 @@ python run_all.py             # builds index + starts Streamlit in one command`}
       </section>
 
       <footer className="max-w-screen-xl mx-auto px-6 py-8 border-t border-gray-100 flex gap-6 text-sm">
-        <a href="/" className="text-blue-700 hover:underline">Back to portfolio</a>
+        <Link href="/" className="text-blue-700 hover:underline">Back to portfolio</Link>
         <a href="https://github.com/Sankartk/ops-copilot-bedrock" className="text-blue-700 hover:underline" target="_blank" rel="noopener noreferrer">GitHub repo</a>
       </footer>
     </main>
