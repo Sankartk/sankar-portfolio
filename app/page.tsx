@@ -151,7 +151,7 @@ export default function Home() {
 
       {/* HERO */}
       <section className="border-b border-stone-200">
-        <div className="max-w-4xl mx-auto px-6 pt-16 pb-14">
+        <div className="max-w-screen-xl mx-auto px-6 pt-16 pb-14">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"/>
             <span className="text-xs font-medium text-emerald-700">Open to senior engineering roles</span>
@@ -172,16 +172,16 @@ export default function Home() {
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05] mb-4">
                 Sankar Kalyanakumar
               </h1>
-              <p className="text-xl text-stone-700 font-medium leading-snug max-w-xl mb-4">
+              <p className="text-xl text-stone-700 font-medium leading-snug max-w-3xl mb-4">
                 I build AI that&apos;s safe to put near real money and real records.
               </p>
-              <p className="text-stone-500 text-[15px] leading-relaxed max-w-xl">
+              <p className="text-stone-500 text-[15px] leading-relaxed max-w-3xl">
                 Getting a model to give a good answer is the easy part. The hard part is everything around it:
                 what it was allowed to see, what it was allowed to do, who approved it, and how to stop it when
                 it&apos;s wrong. I work in finance, where a wrong number has a cost, so I think about that part a lot.
                 Below is how I approach it, and then the projects where I&apos;ve put it into practice.
               </p>
-              <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3 max-w-xl border-t border-stone-200 pt-5">
+              <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3 max-w-3xl border-t border-stone-200 pt-5">
                 {[
                   ["Experience", "6 years, financial data systems"],
                   ["Languages", "Go, Java, Python, C++"],
@@ -205,7 +205,7 @@ export default function Home() {
 
       {/* PRINCIPLES */}
       <section className="border-b border-stone-200 bg-[#f4f3ef]">
-        <div className="max-w-4xl mx-auto px-6 py-12">
+        <div className="max-w-screen-xl mx-auto px-6 py-12">
           <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">How I think about putting AI to work</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[
@@ -232,15 +232,15 @@ export default function Home() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="max-w-4xl mx-auto px-6 py-14">
+      <section id="projects" className="max-w-screen-xl mx-auto px-6 py-14">
         <div className="flex items-baseline justify-between mb-10">
           <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400">Selected work</h2>
           <a href="https://github.com/Sankartk" className="text-xs text-stone-400 hover:text-stone-600 transition-colors" target="_blank" rel="noopener noreferrer">all code on GitHub ↗</a>
         </div>
 
-        <div className="flex flex-col">
+        <div className="grid lg:grid-cols-2 lg:gap-x-16">
           {projects.map((p) => (
-            <article key={p.n} className="relative pl-6 py-9 border-b border-stone-200 last:border-0 group">
+            <article key={p.n} className="relative pl-6 py-9 border-b border-stone-200 last:border-0 lg:[&:nth-last-child(-n+2)]:border-0 group">
               {/* spine */}
               <span className={`absolute left-0 top-9 bottom-9 w-[3px] rounded-full ${p.spine} opacity-70 group-hover:opacity-100 transition-opacity`}/>
 
@@ -298,7 +298,7 @@ export default function Home() {
 
       {/* OPEN SOURCE */}
       <section className="border-t border-stone-200">
-        <div className="max-w-4xl mx-auto px-6 py-12">
+        <div className="max-w-screen-xl mx-auto px-6 py-12">
           <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">Open-source contribution</h2>
           <div className="flex flex-col gap-1.5 max-w-2xl">
             <a href="https://github.com/beetbox/beets/pull/7279" className="text-[15px] font-semibold text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900" target="_blank" rel="noopener noreferrer">beets #7279: fix a crash when an item&apos;s album was deleted</a>
@@ -312,7 +312,7 @@ export default function Home() {
 
       {/* STACK */}
       <section className="border-t border-stone-200 bg-[#f4f3ef]">
-        <div className="max-w-4xl mx-auto px-6 py-12">
+        <div className="max-w-screen-xl mx-auto px-6 py-12">
           <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">What I work with</h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
             {[
@@ -332,7 +332,7 @@ export default function Home() {
 
       {/* CONTACT */}
       <section className="border-t border-stone-200">
-        <div className="max-w-4xl mx-auto px-6 py-16">
+        <div className="max-w-screen-xl mx-auto px-6 py-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight max-w-lg mb-4">
             Hiring for this kind of work? I&apos;d like to hear about it.
           </h2>
@@ -349,7 +349,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-stone-200">
-        <div className="max-w-4xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-400">
+        <div className="max-w-screen-xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-400">
           <span>Sankar Kalyanakumar · Newark, DE</span>
           <div className="flex gap-5">
             <a href="https://linkedin.com/in/sankartk11" className="hover:text-stone-600 transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</a>
