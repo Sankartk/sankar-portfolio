@@ -128,6 +128,20 @@ const projects: { n: string; name: string; href: string; github: string; domain:
     preview: null,
     previewLabel: null,
   },
+  {
+    n: "10",
+    name: "Ledger Reconciler",
+    href: "/projects/ledger-reconciler",
+    github: "https://github.com/Sankartk/ledger-reconciler",
+    domain: "Bank reconciliation \u00b7 Python",
+    spine: "bg-sky-500",
+    accent: "text-sky-700",
+    hook: "What if every mismatch in the daily bank check already knew why it didn\u2019t match?",
+    story: "Compares a company\u2019s internal ledger with its bank statement and sorts every mismatch by cause: a timing delay, a duplicate, a missing entry, an amount that differs. It matches in four passes, strict checks first and looser ones after, so what reaches a person is the real problem. A dashboard shows how old each mismatch is. Shown on sample data made by the project\u2019s own script, not real bank data.",
+    facts: [["matching passes", "4"], ["storage", "SQLite"], ["data", "generated sample"]],
+    preview: null,
+    previewLabel: null,
+  },
 ]
 
 export default function Home() {

@@ -52,6 +52,7 @@ duplicate_external           12      44,100.00      15d
 amount_mismatch               7      19,875.00       8d    ← check FX rate
 unresolved                    2       5,200.00       1d`}</pre>
           </div>
+          <p className="mt-3 text-xs text-slate-500">Illustrative output on generated sample data, not real bank data.</p>
         </div>
       </section>
 
@@ -136,7 +137,7 @@ unresolved                    2       5,200.00       1d`}</pre>
               {[
                 {
                   pass: "Pass 1 — Exact",
-                  detail: "Amount + value_date + reference all identical. The happy path. ~70% of volume on a typical feed.",
+                  detail: "Amount + value_date + reference all identical. The happy path. 315 of the 341 matches in the sample run below.",
                   border: "border-l-emerald-500",
                   accent: "text-emerald-400",
                 },
