@@ -159,14 +159,13 @@ export default function Home() {
                 Sankar Kalyanakumar
               </h1>
               <p className="text-xl text-stone-700 font-medium leading-snug max-w-xl mb-4">
-                I build systems where bad data can&apos;t hide.
+                I build AI that&apos;s safe to put near real money and real records.
               </p>
               <p className="text-stone-500 text-[15px] leading-relaxed max-w-xl">
-                For six years I&apos;ve built the behind-the-scenes systems of finance: programs that move data
-                between systems and check that it matches. The kind of thing nobody notices until it breaks.
-                My habits are simple. Check data the moment it arrives. Make problems loud, not quiet.
-                And put a person in the loop before anything that can&apos;t be undone.
-                Below are my projects. Each has its code on GitHub and a short write-up.
+                Getting a model to give a good answer is the easy part. The hard part is everything around it:
+                what it was allowed to see, what it was allowed to do, who approved it, and how to stop it when
+                it&apos;s wrong. I work in finance, where a wrong number has a cost, so I think about that part a lot.
+                Below is how I approach it, and then the projects where I&apos;ve put it into practice.
               </p>
               <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3 max-w-xl border-t border-stone-200 pt-5">
                 {[
@@ -185,10 +184,6 @@ export default function Home() {
                 <a href="https://linkedin.com/in/sankartk11" className="font-medium text-stone-500 hover:text-stone-900 transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://github.com/Sankartk" className="font-medium text-stone-500 hover:text-stone-900 transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
-              <p className="mt-5 text-xs text-stone-500">
-                <span className="font-semibold text-stone-700">Newest:</span>{" "}
-                <a href="/projects/dlq-mcp" className="underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900">dlq-mcp</a>, an AI-assistant tool where a person approves every risky action.
-              </p>
             </div>
           </div>
         </div>
@@ -197,20 +192,20 @@ export default function Home() {
       {/* PRINCIPLES */}
       <section className="border-b border-stone-200 bg-[#f4f3ef]">
         <div className="max-w-4xl mx-auto px-6 py-12">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">Three habits I keep coming back to</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-6">How I think about putting AI to work</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                title: "Check data at the door",
-                body: "Once bad data gets a few steps into a system, nobody trusts anything it produces. So I check at the entrance: note what failed, say why, and stop there.",
+                title: "Give it a small job",
+                body: "An assistant that can do anything is one you can't vouch for. I give it a short list of tools and the least access that works, so when it gets something wrong, the damage has walls around it.",
               },
               {
-                title: "Ask a person before anything permanent",
-                body: "Automation is most dangerous right before it does something you can't undo. So I add a pause first, such as an approval or a practice run, and only then the real action.",
+                title: "Let it suggest, let a person decide",
+                body: "AI can read, sort and draft all day. Before anything that can't be undone, a person sees exactly what is about to happen and says yes, and the record shows who said it.",
               },
               {
-                title: "Fail loudly, not quietly",
-                body: "The worst system I inherited marked broken rows as \u201cprocessed\u201d and moved on. Weeks of quiet damage. I would rather be paged than surprised.",
+                title: "Test it, don't trust the demo",
+                body: "A demo that worked once proves very little. I write down the hard questions, score the answers, and keep the ones it gets wrong. If I can't measure it, I don't call it done.",
               },
             ].map(({ title, body }) => (
               <div key={title}>

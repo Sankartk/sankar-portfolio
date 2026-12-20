@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
-export const alt = 'Sankar Kalyanakumar: I build systems where bad data can\u2019t hide'
+export const alt = 'Sankar Kalyanakumar: AI that\u2019s safe to put near real money and real records'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -15,7 +15,7 @@ export default function Image() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
             <span style={{ color: '#1c1917', fontSize: 84, fontWeight: 800, letterSpacing: '-0.02em' }}>Sankar Kalyanakumar</span>
             <span style={{ color: '#44403c', fontSize: 40, lineHeight: 1.25, maxWidth: 940 }}>
-              I build systems where bad data can{'\u2019'}t hide.
+              I build AI that{'\u2019'}s safe to put near real money and real records.
             </span>
             <span style={{ color: '#6366f1', fontSize: 26, fontWeight: 600 }}>
               Newest: dlq-mcp {'\u00b7'} an AI assistant where a person approves every risky action

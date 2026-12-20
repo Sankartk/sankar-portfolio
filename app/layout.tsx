@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: "Software engineer with six years in financial data systems. Projects: an AI tool where a person approves risky actions, safe queue retries, reconciliation, compliance checks and trading-system testing. Code and write-ups for each.",
   openGraph: {
     title: "Sankar Kalyanakumar \u2014 Engineering Portfolio",
-    description: "I build systems where bad data can't hide. Nine projects with code and write-ups.",
+    description: "I build AI that's safe to put near real money and real records. Nine projects with code and write-ups.",
     url: "https://sankartk.dev",
     siteName: "sankartk.dev",
     type: "website",
