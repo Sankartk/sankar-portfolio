@@ -180,7 +180,7 @@ export default function Home() {
                 ))}
               </dl>
               <div className="flex gap-5 mt-6 text-sm">
-                <a href="mailto:karthicks399@gmail.com" className="font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900 transition-all">karthicks399@gmail.com</a>
+                <a href="mailto:sankartk11@gmail.com" className="font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900 transition-all">sankartk11@gmail.com</a>
                 <a href="https://linkedin.com/in/sankartk11" className="font-medium text-stone-500 hover:text-stone-900 transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://github.com/Sankartk" className="font-medium text-stone-500 hover:text-stone-900 transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
@@ -326,10 +326,10 @@ export default function Home() {
             The projects above show how I work. If that&apos;s the kind of engineer you need, my inbox is open.
           </p>
           <a
-            href="mailto:karthicks399@gmail.com"
+            href="mailto:sankartk11@gmail.com"
             className="inline-block bg-stone-900 hover:bg-stone-700 text-white font-bold text-sm px-6 py-3 rounded-lg transition-colors"
           >
-            karthicks399@gmail.com →
+            sankartk11@gmail.com →
           </a>
         </div>
       </section>

@@ -441,7 +441,7 @@ mvn spring-boot:run`}</pre>
 
       {/* FOOTER */}
       <footer className="max-w-screen-xl mx-auto px-6 py-8 flex items-center justify-between text-sm text-gray-400">
-        <span>Newark, DE &middot; karthicks399@gmail.com</span>
+        <span>Newark, DE &middot; sankartk11@gmail.com</span>
         <div className="flex gap-6">
           <a href="https://linkedin.com/in/sankartk11" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/Sankartk" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a>

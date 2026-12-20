@@ -14,7 +14,7 @@ export default function Navbar() {
           <Link href="/#projects" className="text-stone-500 hover:text-stone-900 transition-colors">Work</Link>
           <a href="https://github.com/Sankartk" target="_blank" rel="noopener noreferrer" className="text-stone-500 hover:text-stone-900 transition-colors">GitHub</a>
           <a href="https://linkedin.com/in/sankartk11" target="_blank" rel="noopener noreferrer" className="text-stone-500 hover:text-stone-900 transition-colors hidden sm:block">LinkedIn</a>
-          <a href="mailto:karthicks399@gmail.com" className="font-medium text-stone-900 border border-stone-300 hover:border-stone-900 rounded-md px-3 py-1.5 transition-colors">Contact</a>
+          <a href="mailto:sankartk11@gmail.com" className="font-medium text-stone-900 border border-stone-300 hover:border-stone-900 rounded-md px-3 py-1.5 transition-colors">Contact</a>
         </div>
 
       </div>
